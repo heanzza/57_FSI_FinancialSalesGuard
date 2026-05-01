@@ -1,0 +1,6 @@
+databricks-sql-connector
+databricks-sdk
+openai
+httpx
+psycopg[binary]
+psycopg_pool

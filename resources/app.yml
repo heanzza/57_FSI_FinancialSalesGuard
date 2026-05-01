@@ -1,0 +1,13 @@
+# ============================================================
+# Databricks App — 証券営業ガバナンスチェッカー
+# ============================================================
+
+resources:
+  apps:
+    governance_app:
+      name: "securities-governance-${bundle.target}"
+      description: "証券営業ガバナンスチェッカー [${bundle.target}]"
+      source_code_path: ../src/app
+
+      # Note: 環境変数は src/app/app.yaml に定義
+      # DAB deploy 後に `databricks bundle run governance_app` で起動

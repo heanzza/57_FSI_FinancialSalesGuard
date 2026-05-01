@@ -1,0 +1,143 @@
+{
+  "customer_master": [
+    {
+      "col_name": "customer_id",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "customer_name",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "age",
+      "data_type": "int",
+      "comment": null
+    },
+    {
+      "col_name": "gender",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "risk_tolerance",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "investment_experience",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "annual_income",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "financial_assets",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "investment_purpose",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "branch",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "suitability_score",
+      "data_type": "double",
+      "comment": null
+    },
+    {
+      "col_name": "is_elderly",
+      "data_type": "boolean",
+      "comment": null
+    },
+    {
+      "col_name": "is_senior",
+      "data_type": "boolean",
+      "comment": null
+    },
+    {
+      "col_name": "has_cognitive_concern",
+      "data_type": "boolean",
+      "comment": null
+    },
+    {
+      "col_name": "needs_family_consent",
+      "data_type": "boolean",
+      "comment": null
+    },
+    {
+      "col_name": "registration_date",
+      "data_type": "string",
+      "comment": null
+    }
+  ],
+  "product_master": [
+    {
+      "col_name": "product_id",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "product_name",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "product_type",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "risk_level",
+      "data_type": "int",
+      "comment": null
+    },
+    {
+      "col_name": "risk_label",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "category",
+      "data_type": "string",
+      "comment": null
+    }
+  ],
+  "governance_rules": [
+    {
+      "col_name": "rule_id",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "rule_name",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "legal_reference",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "description",
+      "data_type": "string",
+      "comment": null
+    },
+    {
+      "col_name": "severity",
+      "data_type": "string",
+      "comment": null
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# ============================================================
+# Databricks App Configuration
+# ============================================================
+# このファイルの env セクションを実際の環境に合わせて更新してください。
+# LAKEBASE_PG_DNS はデプロイ後に Lakebase インスタンスから取得します。
+# ============================================================
+
+command:
+  - "uvicorn"
+  - "app:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: UC_CATALOG
+    value: "<your-catalog>"
+  - name: GOVERNANCE_SCHEMA
+    value: "<your-schema>"
+  - name: SERVING_ENDPOINT_NAME
+    value: "databricks-claude-sonnet-4"
+  - name: EVAL_ENDPOINT_NAME
+    value: "databricks-claude-sonnet-4"
+  - name: LAKEBASE_INSTANCE_NAME
+    value: "sec-governance-dev-lb"
+  - name: LAKEBASE_DATABASE_NAME
+    value: "databricks_postgres"
+  - name: LAKEBASE_PG_DNS
+    value: "REPLACE_AFTER_LAKEBASE_CREATION"

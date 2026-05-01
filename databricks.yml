@@ -1,0 +1,90 @@
+# ============================================================
+# 証券営業ガバナンスチェッカー — Databricks Asset Bundle
+# ============================================================
+# DAB でカバーするリソース:
+#   - Schema, Volumes, App (宣言的)
+# DAB でカバーできないリソース (post-deploy スクリプトで対応):
+#   - Lakebase インスタンス + Sync + DDL
+#   - Knowledge Assistant (KA)
+#   - Multi-Agent Supervisor (MAS)
+#   - Delta テーブルへのデータ投入
+# ============================================================
+
+bundle:
+  name: securities-governance
+
+include:
+  - resources/*.yml
+
+variables:
+  # ── Unity Catalog ──
+  catalog:
+    description: "Unity Catalog name (e.g. main)"
+    default: "<your-catalog>"
+  schema:
+    description: "Schema name"
+    default: "securities_governance"
+  warehouse_id:
+    description: "SQL Warehouse ID"
+    default: "<your-warehouse-id>"
+
+  # ── LLM Endpoints ──
+  serving_endpoint:
+    description: "LLM serving endpoint for governance checks"
+    default: "databricks-claude-sonnet-4"
+  eval_endpoint:
+    description: "LLM endpoint for quality evaluation"
+    default: "databricks-claude-sonnet-4"
+
+  # ── Lakebase ──
+  lakebase_instance:
+    description: "Lakebase PostgreSQL instance name"
+    default: "sec-governance-lakebase"
+  lakebase_capacity:
+    description: "Lakebase compute capacity"
+    default: "CU_1"
+  lakebase_database:
+    description: "Lakebase PostgreSQL database name"
+    default: "databricks_postgres"
+
+  # ── Knowledge Assistant ──
+  ka_name:
+    description: "Knowledge Assistant name"
+    default: "Securities_Governance_Checker"
+  ka_description:
+    description: "KA description"
+    default: "JSDA 2025ハンドブックに基づく証券営業ガバナンスチェック"
+  ka_instructions:
+    description: "KA instructions"
+    default: "日本証券業協会（JSDA）の規則に基づいて、証券営業における法令違反・ガバナンス違反を検出してください。回答は日本語で、根拠となるルール名・条文を明記してください。"
+
+  # ── MAS (Multi-Agent Supervisor) ──
+  mas_name:
+    description: "Multi-Agent Supervisor name"
+    default: "Securities_Governance_Supervisor"
+  mas_instructions:
+    description: "MAS routing instructions"
+    default: "証券営業の規制・コンプライアンスに関する質問は governance_knowledge エージェントにルーティングしてください。"
+
+# ============================================================
+# Targets — 環境定義
+# ============================================================
+targets:
+  dev:
+    default: true
+    mode: development
+    variables:
+      schema: "securities_governance_dev"
+      lakebase_instance: "sec-governance-dev-lb"
+      ka_name: "Securities_Governance_Checker_Dev"
+      mas_name: "Securities_Governance_Supervisor_Dev"
+
+  prod:
+    mode: production
+    variables:
+      schema: "securities_governance"
+      serving_endpoint: "az_openai_gpt4o"
+      eval_endpoint: "databricks-claude-opus-4-7"
+      lakebase_instance: "sec-governance-lakebase"
+      ka_name: "Securities_Governance_Checker"
+      mas_name: "Securities_Governance_Supervisor"
